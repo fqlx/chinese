@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mandarin Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-rail" aria-label="App navigation">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">文</span>
+          <div>
+            <strong>Mandarin Studio</strong>
+            <span>中文练习</span>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Practice modes">
+          <button class="nav-item is-active" type="button" data-view="study" title="Study">
+            <span aria-hidden="true">册</span>
+            <span>Study</span>
+          </button>
+          <button class="nav-item" type="button" data-view="quiz" title="Quiz">
+            <span aria-hidden="true">问</span>
+            <span>Quiz</span>
+          </button>
+          <button class="nav-item" type="button" data-view="tones" title="Tones">
+            <span aria-hidden="true">声</span>
+            <span>Tones</span>
+          </button>
+          <button class="nav-item" type="button" data-view="write" title="Write">
+            <span aria-hidden="true">笔</span>
+            <span>Write</span>
+          </button>
+        </nav>
+
+        <div class="mini-stats" aria-label="Learning progress">
+          <div>
+            <span id="knownCount">0</span>
+            <small>known</small>
+          </div>
+          <div>
+            <span id="streakCount">0</span>
+            <small>streak</small>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Today's deck</p>
+            <h1 id="lessonTitle">Daily Essentials</h1>
+          </div>
+          <div class="top-actions">
+            <label class="search-wrap" for="searchInput">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="Search word, pinyin, meaning">
+            </label>
+            <button class="icon-button" id="resetProgress" type="button" title="Reset progress" aria-label="Reset progress">↺</button>
+          </div>
+        </header>
+
+        <section class="lesson-strip" aria-label="Lesson categories" id="lessonTabs"></section>
+
+        <section class="view is-visible" id="studyView" data-view-panel="study">
+          <div class="study-grid">
+            <article class="tool-panel flashcard-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Flashcard</p>
+                  <h2 id="cardHanzi">你好</h2>
+                </div>
+                <button class="icon-button" id="speakCard" type="button" title="Play pronunciation" aria-label="Play pronunciation">▶</button>
+              </div>
+              <p class="pinyin" id="cardPinyin">nǐ hǎo</p>
+              <p class="translation" id="cardEnglish">hello</p>
+              <p class="example" id="cardExample">你好，我叫 Ben。</p>
+              <div class="character-focus" id="characterFocus" aria-label="Character focus"></div>
+              <div class="card-actions">
+                <button class="secondary-button" id="prevCard" type="button">Previous</button>
+                <button class="primary-button" id="markKnown" type="button">Mark Known</button>
+                <button class="secondary-button" id="nextCard" type="button">Next</button>
+              </div>
+            </article>
+
+            <article class="tool-panel list-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Deck</p>
+                  <h2 id="deckCount">0 terms</h2>
+                </div>
+                <div class="progress-ring" id="progressRing" aria-label="Deck completion"></div>
+              </div>
+              <div class="term-list" id="termList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="quizView" data-view-panel="quiz">
+          <div class="quiz-layout">
+            <article class="tool-panel quiz-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Quiz</p>
+                  <h2 id="quizPrompt">Select the match</h2>
+                </div>
+                <button class="icon-button" id="newQuiz" type="button" title="New question" aria-label="New question">↻</button>
+              </div>
+              <div class="quiz-target" id="quizTarget">你好</div>
+              <div class="answer-grid" id="answerGrid"></div>
+              <p class="feedback" id="quizFeedback" role="status" aria-live="polite"></p>
+            </article>
+
+            <article class="tool-panel progress-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Session</p>
+                  <h2>Accuracy</h2>
+                </div>
+                <strong id="accuracyValue">0%</strong>
+              </div>
+              <div class="bar-track" aria-label="Accuracy">
+                <span id="accuracyBar"></span>
+              </div>
+              <dl class="score-grid">
+                <div>
+                  <dt>Correct</dt>
+                  <dd id="correctCount">0</dd>
+                </div>
+                <div>
+                  <dt>Attempts</dt>
+                  <dd id="attemptCount">0</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="tonesView" data-view-panel="tones">
+          <div class="tone-layout">
+            <article class="tool-panel tone-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Tone lab</p>
+                  <h2 id="toneWord">mā</h2>
+                </div>
+                <button class="icon-button" id="speakTone" type="button" title="Play tone" aria-label="Play tone">▶</button>
+              </div>
+              <canvas id="toneCanvas" width="760" height="280" aria-label="Tone contour chart"></canvas>
+              <div class="tone-options" id="toneOptions"></div>
+              <p class="feedback" id="toneFeedback" role="status" aria-live="polite"></p>
+            </article>
+
+            <article class="tool-panel tone-key">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Reference</p>
+                  <h2>Four tones</h2>
+                </div>
+              </div>
+              <div class="tone-key-list" id="toneKeyList"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="writeView" data-view-panel="write">
+          <div class="write-layout">
+            <article class="tool-panel write-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Writing pad</p>
+                  <h2 id="writeChar">你</h2>
+                </div>
+                <div class="button-pair">
+                  <button class="icon-button" id="clearPad" type="button" title="Clear pad" aria-label="Clear writing pad">×</button>
+                  <button class="icon-button" id="nextWrite" type="button" title="Next character" aria-label="Next character">→</button>
+                </div>
+              </div>
+              <div class="writing-stage">
+                <canvas id="writingCanvas" width="640" height="640" aria-label="Writing practice canvas"></canvas>
+                <div class="ghost-char" id="ghostChar" aria-hidden="true">你</div>
+              </div>
+            </article>
+
+            <article class="tool-panel component-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Components</p>
+                  <h2 id="componentTitle">Character parts</h2>
+                </div>
+              </div>
+              <div class="component-list" id="componentList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
